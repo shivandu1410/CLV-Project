@@ -7,6 +7,23 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
 import joblib
 import datetime
+
+
+# import pandas as pd
+from pathlib import Path
+
+# Get the directory where main.py is located
+BASE_DIR = Path(__file__).resolve().parent
+
+# Define dataset path
+DATA_PATH = BASE_DIR / "data" / "orders.csv"
+
+# Load dataset
+df = pd.read_csv(DATA_PATH)
+
+
+
+
 df=pd.read_csv('data\orders.csv')
 customers=df.groupby('customer_id')['order_id'].count().reset_index()
 customers=customers.rename(columns={'order_id':'count'})
