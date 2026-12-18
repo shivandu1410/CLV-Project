@@ -22,9 +22,6 @@ DATA_PATH = BASE_DIR / "data" / "orders.csv"
 df = pd.read_csv(DATA_PATH)
 
 
-
-
-df=pd.read_csv('data\orders.csv')
 customers=df.groupby('customer_id')['order_id'].count().reset_index()
 customers=customers.rename(columns={'order_id':'count'})
 repeat_customer=customers[customers['count']>1]
